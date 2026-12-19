@@ -31,7 +31,7 @@
   <a id="buka" href="#" hidden>Buka sistem</a>
 <script>
   // ⬇️ TAMPAL URL web app Apps Script anda (berakhir dengan /exec) di sini
-  const URL_SISTEM = 'TAMPAL_URL_WEB_APP_DI_SINI';
+  const URL_SISTEM = 'https://script.google.com/macros/s/AKfycbyC5lU0SREgNEyzQKgOg_YChYuQ81zpI6TTEJNizRCExF7wUwyQd4zs_9TAwBzRr66LjQ/exec';
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   const ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(URL_SISTEM);
