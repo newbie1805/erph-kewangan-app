@@ -14,33 +14,54 @@
 <link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  html,body{height:100%;margin:0;background:#5b0fc0}
+  .muka{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
     background:linear-gradient(160deg,#5b0fc0,#c2128f);padding:24px;box-sizing:border-box}
-  img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .muka img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
   h1{font-size:1.3rem;margin:4px 0 0}
-  p{margin:0;opacity:.9;max-width:320px;line-height:1.5}
+  p{margin:0;opacity:.9;max-width:330px;line-height:1.5}
   a{display:inline-block;margin-top:6px;padding:12px 26px;border-radius:999px;background:#fff;color:#5b0fc0;font-weight:700;text-decoration:none}
+  small{opacity:.8;max-width:330px;line-height:1.45}
+  small a{display:inline;padding:0;margin:0;background:none;color:#fff;text-decoration:underline;font-weight:600}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .25s}
+  iframe.on{opacity:1}
 </style>
 </head>
 <body>
-  <img src="ikon-192.png" alt="">
-  <h1>e-RPH Kewangan</h1>
-  <p id="msg">Membuka sistem…</p>
-  <a id="buka" href="#" hidden>Buka sistem</a>
+  <div class="muka">
+    <img src="ikon-192.png" alt="">
+    <h1>e-RPH Kewangan</h1>
+    <p id="msg">Membuka sistem…</p>
+    <a id="buka" href="#" hidden>Buka sistem</a>
+    <small id="bantu" hidden>Skrin kosong atau tidak terbuka? Pastikan anda sudah log masuk akaun Google dalam pelayar ini, atau
+      <a id="terus" href="#">buka terus</a>.</small>
+  </div>
 <script>
   // ⬇️ TAMPAL URL web app Apps Script anda (berakhir dengan /exec) di sini
-  const URL_SISTEM = 'https://script.google.com/macros/s/AKfycbyC5lU0SREgNEyzQKgOg_YChYuQ81zpI6TTEJNizRCExF7wUwyQd4zs_9TAwBzRr66LjQ/exec';
+  const URL_SISTEM = 'TAMPAL_URL_WEB_APP_DI_SINI';
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  const ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(URL_SISTEM);
-  const btn = document.getElementById('buka'), msg = document.getElementById('msg');
+  const $ = id => document.getElementById(id), msg = $('msg');
+  const ok = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec/.test(URL_SISTEM);
+  // iPhone/iPad (Safari) menyekat kuki Google dalam bingkai, jadi di sana sistem dibuka terus.
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const terus = ios || /[?&]terus\b/.test(location.search);
+
   if (!ok) {
     msg.textContent = 'URL sistem belum ditetapkan. Buka fail index.html dan tampal URL web app (/exec) pada URL_SISTEM.';
-  } else {
-    btn.href = URL_SISTEM; btn.hidden = false;
+  } else if (terus) {
+    $('buka').href = URL_SISTEM; $('buka').hidden = false;
     setTimeout(() => location.replace(URL_SISTEM), 400);
+  } else {
+    // Dibuka dalam bingkai: kotak "This application was created by a Google Apps Script user" tidak dipaparkan.
+    $('terus').href = URL_SISTEM;
+    const f = document.createElement('iframe');
+    f.src = URL_SISTEM; f.title = 'e-RPH Kewangan';
+    f.allow = 'camera; clipboard-write';
+    f.onload = () => f.classList.add('on');
+    document.body.appendChild(f);
+    setTimeout(() => { $('bantu').hidden = false; }, 6000);
   }
 </script>
 </body>
