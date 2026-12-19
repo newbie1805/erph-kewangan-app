@@ -34,48 +34,25 @@
     <h1>e-RPH Kewangan</h1>
     <p id="msg">Membuka sistem…</p>
     <a id="buka" href="#" hidden>Buka sistem</a>
-    <small id="bantu" hidden>Skrin kosong atau tidak terbuka? Pastikan anda sudah log masuk akaun Google dalam pelayar ini, atau
+    <small id="bantu" hidden>Skrin kosong atau tidak terbuka? Pastikan web app di-deploy dengan akses <b>Anyone</b>, atau
       <a id="terus" href="#">buka terus</a>.</small>
   </div>
 <script>
   // ⬇️ TAMPAL URL web app Apps Script anda (berakhir dengan /exec) di sini
-  const URL_SISTEM = 'https://script.google.com/macros/s/AKfycbwxLLddbLVSwgKr1LgSeuPNm9UmRBhI7ddSpfW4m_SpTOuqGKwzpk9ASK-17jousOW3uQ/exec';
+  const URL_SISTEM = 'TAMPAL_URL_WEB_APP_DI_SINI';
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   const $ = id => document.getElementById(id), msg = $('msg');
   const ok = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec/.test(URL_SISTEM);
-  // iPhone/iPad (Safari) menyekat kuki Google dalam bingkai, jadi di sana sistem dibuka terus.
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const terus = ios || /[?&]terus\b/.test(location.search);
-
-  // Jika telefon log masuk beberapa akaun Google, Google memaparkan "Sorry, unable to open the file at present".
-  // Penyelesaian: buka melalui /macros/u/N/ (N = kedudukan akaun pemilik: 0 = akaun pertama, 1 = kedua, ...).
-  const urlAkaun = n => n > 0 ? URL_SISTEM.replace('/macros/s/', '/macros/u/' + n + '/s/') : URL_SISTEM;
-  if (/[?&]pilih\b/.test(location.search)) localStorage.removeItem('akaun');
+  // Web app di-deploy "Anyone", jadi sistem boleh dibuka dalam bingkai di semua peranti (termasuk iPhone Safari).
+  // ?terus = buka terus tanpa bingkai, jika perlu.
+  const terus = /[?&]terus\b/.test(location.search);
 
   if (!ok) {
     msg.textContent = 'URL sistem belum ditetapkan. Buka fail index.html dan tampal URL web app (/exec) pada URL_SISTEM.';
   } else if (terus) {
-    const simpan = localStorage.getItem('akaun');
-    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-    let dipapar = false;
-    const pilih = () => { // pilih akaun Google pemilik; pilihan disimpan (buka pelancar dengan ?pilih untuk menukar)
-      if (dipapar) return; dipapar = true; $('buka').hidden = true;
-      msg.textContent = 'Pilih akaun Google pemilik sistem. Jika keluar ralat "unable to open the file", kembali ke sini dan cuba akaun seterusnya.';
-      ['Akaun pertama', 'Akaun kedua', 'Akaun ketiga'].forEach((t, n) => {
-        const a = document.createElement('a'); a.textContent = t + (String(n) === simpan ? ' (pilihan lalu)' : ''); a.href = urlAkaun(n);
-        a.onclick = () => localStorage.setItem('akaun', String(n));
-        $('buka').before(a);
-      });
-      const k = document.createElement('small');
-      k.textContent = 'Akaun pertama ialah akaun Google yang mula-mula dilog masuk dalam Safari.';
-      $('buka').before(k);
-    };
-    if (simpan !== null && nav.type !== 'back_forward') {
-      $('buka').href = urlAkaun(+simpan); $('buka').hidden = false;
-      setTimeout(() => location.replace(urlAkaun(+simpan)), 400);
-    } else pilih();
-    addEventListener('pageshow', e => { if (e.persisted) pilih(); }); // kembali dengan butang Back
+    $('buka').href = URL_SISTEM; $('buka').hidden = false;
+    setTimeout(() => location.replace(URL_SISTEM), 400);
   } else {
     // Dibuka dalam bingkai: kotak "This application was created by a Google Apps Script user" tidak dipaparkan.
     $('terus').href = URL_SISTEM;
