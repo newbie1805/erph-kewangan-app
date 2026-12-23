@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>e-RPH Kewangan</title>
+<title>WebProMaju</title>
 <meta name="theme-color" content="#5b0fc0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="e-RPH Kewangan">
+<meta name="apple-mobile-web-app-title" content="WebProMaju">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png">
@@ -31,7 +31,7 @@
 <body>
   <div class="muka">
     <img src="ikon-192.png" alt="">
-    <h1>e-RPH Kewangan</h1>
+    <h1>WebProMaju</h1>
     <p id="msg">Membuka sistem…</p>
     <a id="buka" href="#" hidden>Buka sistem</a>
     <small id="bantu" hidden>Skrin kosong atau tidak terbuka? Pastikan web app di-deploy dengan akses <b>Anyone</b>, atau
@@ -39,7 +39,7 @@
   </div>
 <script>
   // ⬇️ TAMPAL URL web app Apps Script anda (berakhir dengan /exec) di sini
-  const URL_SISTEM = 'https://script.google.com/macros/s/AKfycbzrUoUYK9c3waVKWLeGeRrMNutpAVHhTAHSms2JQP2t5vrcz1Ao_GWuER7G1qDX3dVi/exec';
+  const URL_SISTEM = 'TAMPAL_URL_WEB_APP_DI_SINI';
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   const $ = id => document.getElementById(id), msg = $('msg');
@@ -57,7 +57,7 @@
     // Dibuka dalam bingkai: kotak "This application was created by a Google Apps Script user" tidak dipaparkan.
     $('terus').href = URL_SISTEM;
     const f = document.createElement('iframe');
-    f.src = URL_SISTEM; f.title = 'e-RPH Kewangan';
+    f.src = URL_SISTEM; f.title = 'WebProMaju';
     f.allow = 'camera; clipboard-write';
     f.onload = () => f.classList.add('on');
     document.body.appendChild(f);
